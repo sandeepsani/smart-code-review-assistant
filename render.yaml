@@ -1,0 +1,29 @@
+# Render.com deployment configuration
+# Backend Web Service
+
+services:
+  - type: web
+    name: code-review-api
+    env: node
+    region: oregon
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: true
+      - key: PORT
+        value: 3001
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: MAX_TOKENS_PER_DAY
+        value: 100000
+      - key: MAX_FILE_SIZE_KB
+        value: 50
+      - key: MAX_FILES_PER_PR
+        value: 25
